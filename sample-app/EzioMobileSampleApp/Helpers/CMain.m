@@ -76,6 +76,9 @@ static CMain *sInstance = nil;
         [EMSystemFaceAuthService setIsSupportedFallback:^BOOL(NSString *machineID) {
             return [machineID isEqualToString:@"iPhone11,3"] || [machineID isEqualToString:@"iPhone11,6"];
         }];
+
+        // Device Integrity Status Detection
+        //[self checkDeviceIntegrity];
     }
     
     _storageSecure      = [SecureStorage    new];
@@ -96,10 +99,10 @@ static CMain *sInstance = nil;
     return _managerToken.tokenDevice ? [SideMenuViewController protectorVC] : [ProvisionerViewController viewController];
 }
 
-- (NSSet *)moduleConfigurations {    
+- (NSSet *)moduleConfigurations {
     // OTP module is required for token management and OTP calculation.
     EMOtpConfiguration  *otpCFG = [EMOtpConfiguration configurationWithJailbreakPolicy:CFG_OTP_JAILBREAK_POLICY()];
-    
+
     // OOB module is required for push notifications.
     EMOobConfiguration  *oobCFG = [EMOobConfiguration configurationWithOptionalParameters:^(EMOobConfigurationBuilder *configurationBuilder) {
         // Jailbreak policy for OOB module. See EMOobJailbreakPolicyIgnore for more details.
@@ -110,13 +113,33 @@ static CMain *sInstance = nil;
         // For debug and ONLY debug reasons we might lower some TLS configuration.
         [configurationBuilder setTlsConfiguration:CFG_SDK_TLS_CONFIGURATION()];
     }];
-    
+
     // Mobile Signing Protocol QR parsing, push messages etc..
     EMMspConfiguration *mspCFG = [EMMspConfiguration configurationWithObfuscationKeys:CFG_MSP_OBFUSCATION_CODE()
                                                                         signatureKeys:CFG_MSP_SIGN_KEYS()];
-    
+
     // Return all configurations.
     return [NSSet setWithObjects:otpCFG, oobCFG, mspCFG, nil];
+}
+
+// MARK: - Device Integrity Check
+
+- (void)checkDeviceIntegrity {
+    int result = 0;
+    int status = EMDetectorDeviceIntegrityStatus(&result);
+
+    if (status == EM_DETECTOR_STATUS_SUCCESS) {
+        if (result == EM_DETECTOR_RESULT_POSITIVE) {
+            // Device environment is compromised - take appropriate action
+            NSLog(@"WARNING: Device integrity check detected compromised environment (status: %d, result: %d)", status, result);
+        } else {
+            // Device environment is secure
+            NSLog(@"Device integrity check passed: Environment is secure (status: %d, result: %d)", status, result);
+        }
+    } else {
+        // Error occurred during detection
+        NSLog(@"Device integrity check failed with status: %d", status);
+    }
 }
 
 @end

@@ -39,32 +39,16 @@
     // First thing we will do in our app is init Protector SDK so we can start using all features.
     [CMain.sharedInstance configureAndActivateSDK];
         
-    // Register for notifications
-//    if (@available(iOS 10.0, *)) {
-        UNUserNotificationCenter *notifyCenter = [UNUserNotificationCenter currentNotificationCenter];
-        notifyCenter.delegate = self;
-        [notifyCenter requestAuthorizationWithOptions: UNAuthorizationOptionAlert | UNAuthorizationOptionBadge | UNAuthorizationOptionSound
-                                    completionHandler:^(BOOL granted, NSError * _Nullable error) {
-                                        if (granted) {
-                                            dispatch_async(dispatch_get_main_queue(), ^{
-                                                [application registerForRemoteNotifications];
-                                            });
-                                        }
-                                    }];
-//    } else {
-//        UIUserNotificationType      types       = UIUserNotificationTypeAlert | UIUserNotificationTypeBadge | UIUserNotificationTypeSound;
-//        UIUserNotificationSettings  *settings   = [UIUserNotificationSettings settingsForTypes:types categories:nil];
-//
-//        [application registerUserNotificationSettings:settings];
-//        [application registerForRemoteNotifications];
-//    }
-    
-    // Save root view controller for better handeling.
-    // We will use empty container so base controller can be switched on runtime.
-    self.rootViewController = (RootViewController *)_window.rootViewController;
-    
-    // Load proper VC based on SDK state.
-    [CMain.sharedInstance updateRootViewController];
+    UNUserNotificationCenter *notifyCenter = [UNUserNotificationCenter currentNotificationCenter];
+    notifyCenter.delegate = self;
+    [notifyCenter requestAuthorizationWithOptions: UNAuthorizationOptionAlert | UNAuthorizationOptionBadge | UNAuthorizationOptionSound
+                                completionHandler:^(BOOL granted, NSError * _Nullable error) {
+        if (granted) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [application registerForRemoteNotifications];
+            });
+        }
+    }];
     
     return YES;
 }
@@ -77,7 +61,7 @@
 //    [CMain.sharedInstance.managerPush processIncomingPush:userInfo];
 //}
 
-- (void)applicationWillResignActive:(UIApplication *)application {
+- (void)sceneWillResignActive:(UIScene *)scene {
     //ios 8 FP calls resign active & become active sequentially, so app blicks. To avoid this state, skipNextResignActive is used for Touch ID flows
     if(!_skipNextResignActive) {
         [self bgBlurPresentedView];
@@ -86,16 +70,38 @@
     _skipNextResignActive = NO;
 }
 
-- (void)applicationDidEnterBackground:(UIApplication *)application {
-    // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
+- (void)sceneDidEnterBackground:(UIScene *)scene {
     [self bgBlurPresentedView];
 }
 
-- (void)applicationDidBecomeActive:(UIApplication *)application {
-    // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
+- (void)sceneDidBecomeActive:(UIScene *)scene {
     _skipNextResignActive = NO;
     
     [self bgUnblurPresentedView];
+}
+
+- (void)applicationWillResignActive:(UIApplication *)application {
+    [self sceneWillResignActive:nil];
+}
+
+- (void)applicationDidEnterBackground:(UIApplication *)application {
+    [self sceneDidEnterBackground:nil];
+}
+
+- (void)applicationDidBecomeActive:(UIApplication *)application {
+    [self sceneDidBecomeActive:nil];
+}
+
+#pragma mark - UISceneSession Lifecycle
+
+- (UISceneConfiguration *)application:(UIApplication *)application configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession options:(UISceneConnectionOptions *)options {
+    // Called when a new scene session is being created.
+    // Use this method to select a configuration to create the new scene with.
+    return [[UISceneConfiguration alloc] initWithName:@"Default Configuration" sessionRole:connectingSceneSession.role];
+}
+
+- (void)application:(UIApplication *)application didDiscardSceneSessions:(NSSet<UISceneSession *> *)sceneSessions {
+    // Called when the user discards a scene session.
 }
 
 

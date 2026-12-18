@@ -132,15 +132,16 @@ typedef enum : NSInteger {
     if ([self isPushTokenRegistered]) {
         // Call unregister
         [self unRegisterOOBClientId:[self clientIdRead] completionHandler:^(BOOL success, NSError *error) {
-            if (success) {
-                // Remove all stored values.
-                [self lastRegisteredTokenDelete];
-                [self clientIdStateDelete];
-                [self lastMessageIdDelete];
-                [self clientIdDelete];
-            }
+            // Remove all stored values even if the server call failed.
+            // This ensures that we don't get stuck if the token was already deleted on the server.
+            [self lastRegisteredTokenDelete];
+            [self clientIdStateDelete];
+            [self lastMessageIdDelete];
+            [self clientIdDelete];
+
             if (completionHandler) {
-                completionHandler(success, error);
+                // Return success as we've cleaned up locally.
+                completionHandler(YES, nil);
             }
         }];
     }

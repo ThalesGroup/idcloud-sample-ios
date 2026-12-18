@@ -333,7 +333,7 @@
                                         <rect key="frame" x="16" y="16" width="317" height="33"/>
                                         <fontDescription key="fontDescription" name="HelveticaNeue-Light" family="Helvetica Neue" pointSize="17"/>
                                         <inset key="titleEdgeInsets" minX="8" minY="0.0" maxX="0.0" maxY="0.0"/>
-                                        <state key="normal" title="Face ID" image="100px_Eye"/>
+                                        <state key="normal" title="Biometrics" image="100px_TouchId"/>
                                         <userDefinedRuntimeAttributes>
                                             <userDefinedRuntimeAttribute type="color" keyPath="buttonTintColor">
                                                 <color key="value" name="ButtonPrimaryTint"/>
@@ -481,10 +481,10 @@
                                                 <rect key="frame" x="0.0" y="0.0" width="414" height="187.5"/>
                                                 <subviews>
                                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="4ks-lW-iMS">
-                                                        <rect key="frame" x="95" y="75" width="224" height="96.5"/>
+                                                        <rect key="frame" x="112" y="75" width="190.5" height="96.5"/>
                                                         <subviews>
                                                             <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="94O-Eg-X0E" userLabel="Logo image and text">
-                                                                <rect key="frame" x="0.0" y="0.0" width="224" height="60"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="190.5" height="60"/>
                                                                 <subviews>
                                                                     <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="IdCloudLogo" translatesAutoresizingMaskIntoConstraints="NO" id="JVP-Xc-97y" userLabel="Image Logo">
                                                                         <rect key="frame" x="0.0" y="0.0" width="60" height="60"/>
@@ -494,7 +494,7 @@
                                                                         </constraints>
                                                                     </imageView>
                                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="IdCloud Sample" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="C7d-i6-O3N" userLabel="Label Logo">
-                                                                        <rect key="frame" x="76" y="20.5" width="148" height="19.5"/>
+                                                                        <rect key="frame" x="76" y="20.5" width="114.5" height="19.5"/>
                                                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                                                         <color key="textColor" name="ThalesBlue"/>
                                                                         <nil key="highlightedColor"/>
@@ -502,7 +502,7 @@
                                                                 </subviews>
                                                             </stackView>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Domain: &lt;Domain&gt;" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gwG-8g-366" userLabel="Label User Domain">
-                                                                <rect key="frame" x="0.0" y="76" width="224" height="20.5"/>
+                                                                <rect key="frame" x="0.0" y="76" width="190.5" height="20.5"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                 <color key="textColor" name="ThalesBlue"/>
                                                                 <nil key="highlightedColor"/>
@@ -1133,7 +1133,7 @@
             <size key="intrinsicContentSize" width="106" height="33"/>
         </designable>
         <designable name="bKD-tG-rnu">
-            <size key="intrinsicContentSize" width="89" height="33"/>
+            <size key="intrinsicContentSize" width="111" height="33"/>
         </designable>
         <designable name="jDU-Ld-Z2N">
             <size key="intrinsicContentSize" width="119" height="33"/>
@@ -1151,13 +1151,13 @@
     <resources>
         <image name="100px_Card" width="33" height="33"/>
         <image name="100px_Delete" width="33" height="33"/>
-        <image name="100px_Eye" width="33" height="33"/>
         <image name="100px_LockOpen" width="33" height="33"/>
         <image name="100px_Mail" width="33" height="33"/>
         <image name="100px_Pencil" width="33" height="33"/>
         <image name="100px_Play" width="33" height="33"/>
         <image name="100px_QRCode" width="33" height="33"/>
         <image name="100px_Repeat" width="33" height="33"/>
+        <image name="100px_TouchId" width="33" height="33"/>
         <image name="200px_ArrowLeft" width="66.5" height="66.5"/>
         <image name="200px_Menu" width="66.5" height="66.5"/>
         <image name="IdCloudLogo" width="70.5" height="70.5"/>

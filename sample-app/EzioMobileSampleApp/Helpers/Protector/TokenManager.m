@@ -72,12 +72,10 @@
 - (void)deleteTokenWithCompletionHandler:(GenericCompletion)completionHandler {
     // First we should unregister from oob and then delete token it self.
     [CMain.sharedInstance.managerPush unregisterOOBWithCompletionHandler:^(BOOL success, NSError *error) {
-        BOOL removed = NO;
-        
-        // In case of successful unregistering, we can try to delete token it self.
-        if (success) {
-            removed = [self.oathManager removeToken:self.tokenDevice.token error:&error];
-        }
+        // We will try to delete the local token even if OOB unregistration failed.
+        // This ensures that the user can still delete the token if it was already removed from the server.
+        NSError *removeError = nil;
+        BOOL removed = [self.oathManager removeToken:self.tokenDevice.token error:&removeError];
         
         // Remove stored reference
         if (removed) {
@@ -86,7 +84,8 @@
         
         // Notify listener.
         if (completionHandler) {
-            completionHandler(removed, error);
+            // We return the result of the token removal.
+            completionHandler(removed, removed ? nil : removeError);
         }
     }];
 }

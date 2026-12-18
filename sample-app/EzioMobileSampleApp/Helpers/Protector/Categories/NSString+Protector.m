@@ -24,7 +24,6 @@
 //            Please make sure to review our IdCloud documentation, including security guidelines.
 
 #import "NSString+Protector.h"
-#import <CommonCrypto/CommonDigest.h>
 
 
 @implementation NSString(Protector)
@@ -37,18 +36,5 @@
     return [[[EMCore sharedInstance] secureContainerFactory] secureStringFromString:self];
 }
 
-- (NSString *)MD5String {
-    const char * pointer = [self UTF8String];
-    unsigned char md5Buffer[CC_MD5_DIGEST_LENGTH];
-    
-    CC_MD5(pointer, (CC_LONG)strlen(pointer), md5Buffer);
-    
-    NSMutableString *retValue = [NSMutableString stringWithCapacity:CC_MD5_DIGEST_LENGTH * 2];
-    for (NSUInteger index = 0; index < CC_MD5_DIGEST_LENGTH; index++) {
-        [retValue appendFormat:@"%02x", md5Buffer[index]];
-    }
-    
-    return retValue;
-}
 
 @end

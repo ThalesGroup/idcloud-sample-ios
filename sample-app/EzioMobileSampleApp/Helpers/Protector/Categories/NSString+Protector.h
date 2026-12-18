@@ -44,6 +44,4 @@
  */
 - (id<EMSecureString>)secureString;
 
-- (NSString *)MD5String;
-
 @end

@@ -34,7 +34,6 @@
 @property (nonatomic, weak) IBOutlet UIButton       *buttonPrivacyPolicy;
 
 @property (nonatomic, weak) IBOutlet UISwitch       *switchFaceId;
-@property (nonatomic, weak) IBOutlet UISwitch       *switchTouchId;
 
 @property (nonatomic, weak) IBOutlet UILabel        *labelVersion;
 
@@ -63,7 +62,7 @@
     // Get current token status.
     TokenStatus status = CMain.sharedInstance.managerToken.tokenDevice.tokenStatus;
     
-    // Biometric is enabled if system Face Id is supported.
+    // Biometrics must be supported by system.
     [_buttonFaceId         setEnabled:enabled && (status.isTouchSupported || status.isFaceSupported)];
     [_switchFaceId         setEnabled:enabled && (status.isTouchSupported || status.isFaceSupported)];
     [_switchFaceId         setOn:status.isTouchEnabled || status.isFaceEnabled];
@@ -293,5 +292,6 @@
         }
     }
 }
+
 
 @end

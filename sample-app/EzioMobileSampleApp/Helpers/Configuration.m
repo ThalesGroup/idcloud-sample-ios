@@ -33,7 +33,7 @@
  
  @return Activation code
  */
-NSData * CFG_SDK_ACTIVATION_CODE() {
+NSData * CFG_SDK_ACTIVATION_CODE(void) {
     static const unsigned char raw[] = {
         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -55,22 +55,37 @@ NSData * CFG_SDK_ACTIVATION_CODE() {
  
  @return Custom finger print source
  */
-EMDeviceFingerprintSource *CFG_SDK_DEVICE_FINGERPRINT_SOURCE() {
+EMDeviceFingerprintSource *CFG_SDK_DEVICE_FINGERPRINT_SOURCE(void) {
     NSData *customFP = [@"" dataUsingEncoding:NSUTF8StringEncoding];
     return [[EMDeviceFingerprintSource alloc] initWithCustomData:customFP
                                            deviceFingerprintType:[NSSet setWithObject:@(EMDeviceFingerprintTypeSoft)]];
 }
 
 /**
- For debug purposes we can weaken TLS configuration.
- In release mode all values must be set to NO. Otherwise it will cause runtime exception.
- 
+ SPKI Public Key Pinning hashes (Base64 encoded SHA-256 of the server public key info).
+ Leave empty to fall back to the default TLS validation.
+
+ @return Pin hashes for SPKI validation.
+ */
+NSArray<NSString *> *CFG_SDK_TLS_SPKI_PINS(void) {
+    return @[];
+}
+
+/**
+ TLS Configuration.
+ Configures EMTlsConfiguration with SPKI Public Key Pinning when pins are provided.
+
  @return TLS Configuration.
  */
-EMTlsConfiguration *CFG_SDK_TLS_CONFIGURATION() {
-    return [[EMTlsConfiguration alloc] initWithInsecureConnectionAllowed:NO
-                                                   selfSignedCertAllowed:NO
-                                                 hostnameMismatchAllowed:NO];
+EMTlsConfiguration *CFG_SDK_TLS_CONFIGURATION(void) {
+    NSArray<NSString *> *pins = CFG_SDK_TLS_SPKI_PINS();
+    if (pins && pins.count > 0) {
+        return [[EMTlsConfiguration alloc] initWithSpkiPins:pins];
+    } else {
+        return [[EMTlsConfiguration alloc] initWithInsecureConnectionAllowed:NO
+                                                       selfSignedCertAllowed:NO
+                                                     hostnameMismatchAllowed:NO];
+    }
 }
 
 /**
@@ -78,8 +93,7 @@ EMTlsConfiguration *CFG_SDK_TLS_CONFIGURATION() {
  
  @return Custom fingerprint data.
  */
-NSData * CFG_CUSTOM_FINGERPRINT_DATA()
-{
+NSData * CFG_CUSTOM_FINGERPRINT_DATA(void) {
     static const NSString* customFingerPrintData = @"";
     
     return [customFingerPrintData dataUsingEncoding:NSUTF8StringEncoding];
@@ -90,7 +104,7 @@ NSData * CFG_CUSTOM_FINGERPRINT_DATA()
  
  @return Domain.
  */
-NSString * CFG_DOMAIN() {
+NSString * CFG_DOMAIN(void) {
     return @"";
 }
 
@@ -102,7 +116,7 @@ NSString * CFG_DOMAIN() {
  
  @return Jailbreak policy
  */
-EMTokenJailbreakPolicy CFG_OTP_JAILBREAK_POLICY() {
+EMTokenJailbreakPolicy CFG_OTP_JAILBREAK_POLICY(void) {
     return EMTokenJailbreakPolicyIgnore;
 }
 
@@ -113,7 +127,7 @@ EMTokenJailbreakPolicy CFG_OTP_JAILBREAK_POLICY() {
  
  @return RSA Key modulus for OTP module.
  */
-NSData *CFG_OTP_RSA_KEY_MODULUS() {
+NSData *CFG_OTP_RSA_KEY_MODULUS(void) {
     static const unsigned char  raw[] = {
         0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
         0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
@@ -151,7 +165,7 @@ NSData *CFG_OTP_RSA_KEY_MODULUS() {
  
  @return RSA Key exponent for OTP module.
  */
-NSData *CFG_OTP_RSA_KEY_EXPONENT() {
+NSData *CFG_OTP_RSA_KEY_EXPONENT(void) {
     static const unsigned char raw[] = {0x00, 0x00, 0x00};
     return [NSData dataWithBytes:raw length:sizeof(raw)];
 }
@@ -161,7 +175,7 @@ NSData *CFG_OTP_RSA_KEY_EXPONENT() {
  
  @return Provisioning URL
  */
-NSURL *CFG_OTP_PROVISION_URL() {
+NSURL *CFG_OTP_PROVISION_URL(void) {
     return [NSURL URLWithString:@""];
 }
 
@@ -171,7 +185,7 @@ NSURL *CFG_OTP_PROVISION_URL() {
  
  @return RSA Key ID.
  */
-NSString *CFG_OTP_RSA_KEY_ID() {
+NSString *CFG_OTP_RSA_KEY_ID(void) {
     return @"";
 }
 
@@ -180,7 +194,7 @@ NSString *CFG_OTP_RSA_KEY_ID() {
  
  @return Device fingerprint source.
  */
-EMDeviceFingerprintTokenPolicy *CFG_OTP_DEVICE_FINGERPRINT_SOURCE() {
+EMDeviceFingerprintTokenPolicy *CFG_OTP_DEVICE_FINGERPRINT_SOURCE(void) {
     return [[EMDeviceFingerprintTokenPolicy alloc]
             initWithDeviceFingerprintSource:CFG_SDK_DEVICE_FINGERPRINT_SOURCE()
             failIfInvalid:YES];
@@ -191,7 +205,7 @@ EMDeviceFingerprintTokenPolicy *CFG_OTP_DEVICE_FINGERPRINT_SOURCE() {
  
  @return OCRA suite
  */
-id<EMSecureString> CFG_OTP_OCRA_SUITE() {
+id<EMSecureString> CFG_OTP_OCRA_SUITE(void) {
     return [@"" secureString];
 }
 
@@ -203,7 +217,7 @@ id<EMSecureString> CFG_OTP_OCRA_SUITE() {
  
  @return Jailbreak policy
  */
-EMOobJailbreakPolicy CFG_OOB_JAILBREAK_POLICY() {
+EMOobJailbreakPolicy CFG_OOB_JAILBREAK_POLICY(void) {
     return EMOobJailbreakPolicyIgnore;
 }
 
@@ -213,46 +227,8 @@ EMOobJailbreakPolicy CFG_OOB_JAILBREAK_POLICY() {
  
  @return RSA Key modulus for OOB module.
  */
-NSString *CFG_OOB_RSA_KEY_MODULUS_STRING() {
+NSString *CFG_OOB_RSA_KEY_MODULUS_STRING(void) {
     return @"";
-}
-
-/**
- Replace this byte array with your own OOB key modulus unless you are using the default key pair.
- This is specific to the configuration of the bank's system. Therefore other values should be used here.
- 
- @return RSA Key modulus for OOB module.
- */
-NSData *CFG_OOB_RSA_KEY_MODULUS() {
-    static const unsigned char raw[] = {
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,
-        0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00,  0x00
-    };
-    return [NSData dataWithBytes:raw length:sizeof(raw)];
 }
 
 /**
@@ -261,7 +237,7 @@ NSData *CFG_OOB_RSA_KEY_MODULUS() {
  
  @return RSA Key exponent for OOB module.
  */
-NSData *CFG_OOB_RSA_KEY_EXPONENT() {
+NSData *CFG_OOB_RSA_KEY_EXPONENT(void) {
     static const unsigned char raw[] = {0x00, 0x00, 0x00};
     return [NSData dataWithBytes:raw length:sizeof(raw)];
 }
@@ -272,7 +248,7 @@ NSData *CFG_OOB_RSA_KEY_EXPONENT() {
  
  @return OOB server Url
  */
-NSURL *CFG_OOB_URL() {
+NSURL *CFG_OOB_URL(void) {
     return [NSURL URLWithString:@""];
 }
 
@@ -282,7 +258,7 @@ NSURL *CFG_OOB_URL() {
  
  @return OOB server domain
  */
-NSString *CFG_OOB_DOMAIN() {
+NSString *CFG_OOB_DOMAIN(void) {
     return @"";
 }
 
@@ -292,7 +268,7 @@ NSString *CFG_OOB_DOMAIN() {
  
  @return OOB server app id
  */
-NSString *CFG_OOB_APP_ID() {
+NSString *CFG_OOB_APP_ID(void) {
     return @"";
 }
 
@@ -302,7 +278,7 @@ NSString *CFG_OOB_APP_ID() {
  
  @return OOB server push channel
  */
-NSString *CFG_OOB_CHANNEL() {
+NSString *CFG_OOB_CHANNEL(void) {
     return @"";
 }
 
@@ -312,7 +288,7 @@ NSString *CFG_OOB_CHANNEL() {
  
  @return OOB server provider id
  */
-NSString *CFG_OOB_PROVIDER_ID() {
+NSString *CFG_OOB_PROVIDER_ID(void) {
     return @"0";
 }
 
@@ -323,7 +299,7 @@ NSString *CFG_OOB_PROVIDER_ID() {
  
  @return MSP Obfuscation keys
  */
-NSArray *CFG_MSP_OBFUSCATION_CODE() {
+NSArray *CFG_MSP_OBFUSCATION_CODE(void) {
     return nil;
 }
 
@@ -332,7 +308,7 @@ NSArray *CFG_MSP_OBFUSCATION_CODE() {
  
  @return MSP Sign keys
  */
-NSArray *CFG_MSP_SIGN_KEYS() {
+NSArray *CFG_MSP_SIGN_KEYS(void) {
     return nil;
 }
 
@@ -343,7 +319,7 @@ NSArray *CFG_MSP_SIGN_KEYS() {
  
  @return Url to privacy policy.
  */
-NSURL *CFG_PRIVACY_POLICY_URL() {
+NSURL *CFG_PRIVACY_POLICY_URL(void) {
     return [NSURL URLWithString:@""];
 }
 
@@ -355,7 +331,7 @@ NSURL *CFG_PRIVACY_POLICY_URL() {
  
  @return RSA Key modulus for secure log.
  */
-NSData *CFG_SECURE_LOG_RSA_KEY_MODULUS() {
+NSData *CFG_SECURE_LOG_RSA_KEY_MODULUS(void) {
     static const unsigned char  raw[] = {
         0x00, 0xa0, 0x86, 0x90, 0xbe, 0x3a, 0x7d, 0xfd, 0x3d, 0x84, 0x56, 0x38, 0x23, 0x97, 0xd4,
         0xb6, 0x5f, 0xeb, 0x1e, 0xc0, 0x17, 0x5a, 0xb3, 0x08, 0x92, 0x3b, 0x2a, 0x2b, 0x6c, 0xf6,
@@ -384,8 +360,16 @@ NSData *CFG_SECURE_LOG_RSA_KEY_MODULUS() {
  
  @return RSA Key exponent for secure log.
  */
-NSData *CFG_SECURE_LOG_RSA_KEY_EXPONENT() {
+NSData *CFG_SECURE_LOG_RSA_KEY_EXPONENT(void) {
     static const unsigned char raw[] = {0x01, 0x00, 0x01};
     return [NSData dataWithBytes:raw length:sizeof(raw)];
 }
 
+/**
+ Url to the EULA shown on first launch.
+
+ @return Url to EULA.
+ */
+NSString *CFG_EULA_URL(void) {
+    return @"";
+}

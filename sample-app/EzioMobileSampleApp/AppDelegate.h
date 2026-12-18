@@ -23,12 +23,17 @@
 // IMPORTANT: This source code is intended to serve training information purposes only.
 //            Please make sure to review our IdCloud documentation, including security guidelines.
 
+#import <UIKit/UIKit.h>
 #import "RootViewController.h"
 
 @interface AppDelegate : UIResponder <UIApplicationDelegate, UNUserNotificationCenterDelegate>
 
 @property (nonatomic, strong)   UIWindow            *window;
 @property (nonatomic, weak)     RootViewController  *rootViewController;
+
+- (void)sceneWillResignActive:(UIScene *)scene;
+- (void)sceneDidEnterBackground:(UIScene *)scene;
+- (void)sceneDidBecomeActive:(UIScene *)scene;
 
 @end
 

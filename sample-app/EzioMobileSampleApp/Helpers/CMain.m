@@ -76,9 +76,6 @@ static CMain *sInstance = nil;
         [EMSystemFaceAuthService setIsSupportedFallback:^BOOL(NSString *machineID) {
             return [machineID isEqualToString:@"iPhone11,3"] || [machineID isEqualToString:@"iPhone11,6"];
         }];
-
-        // Device Integrity Status Detection
-        //[self checkDeviceIntegrity];
     }
     
     _storageSecure      = [SecureStorage    new];
@@ -120,26 +117,6 @@ static CMain *sInstance = nil;
 
     // Return all configurations.
     return [NSSet setWithObjects:otpCFG, oobCFG, mspCFG, nil];
-}
-
-// MARK: - Device Integrity Check
-
-- (void)checkDeviceIntegrity {
-    int result = 0;
-    int status = EMDetectorDeviceIntegrityStatus(&result);
-
-    if (status == EM_DETECTOR_STATUS_SUCCESS) {
-        if (result == EM_DETECTOR_RESULT_POSITIVE) {
-            // Device environment is compromised - take appropriate action
-            NSLog(@"WARNING: Device integrity check detected compromised environment (status: %d, result: %d)", status, result);
-        } else {
-            // Device environment is secure
-            NSLog(@"Device integrity check passed: Environment is secure (status: %d, result: %d)", status, result);
-        }
-    } else {
-        // Error occurred during detection
-        NSLog(@"Device integrity check failed with status: %d", status);
-    }
 }
 
 @end

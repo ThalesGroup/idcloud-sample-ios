@@ -96,10 +96,10 @@ static CMain *sInstance = nil;
     return _managerToken.tokenDevice ? [SideMenuViewController protectorVC] : [ProvisionerViewController viewController];
 }
 
-- (NSSet *)moduleConfigurations {    
+- (NSSet *)moduleConfigurations {
     // OTP module is required for token management and OTP calculation.
     EMOtpConfiguration  *otpCFG = [EMOtpConfiguration configurationWithJailbreakPolicy:CFG_OTP_JAILBREAK_POLICY()];
-    
+
     // OOB module is required for push notifications.
     EMOobConfiguration  *oobCFG = [EMOobConfiguration configurationWithOptionalParameters:^(EMOobConfigurationBuilder *configurationBuilder) {
         // Jailbreak policy for OOB module. See EMOobJailbreakPolicyIgnore for more details.
@@ -110,11 +110,11 @@ static CMain *sInstance = nil;
         // For debug and ONLY debug reasons we might lower some TLS configuration.
         [configurationBuilder setTlsConfiguration:CFG_SDK_TLS_CONFIGURATION()];
     }];
-    
+
     // Mobile Signing Protocol QR parsing, push messages etc..
     EMMspConfiguration *mspCFG = [EMMspConfiguration configurationWithObfuscationKeys:CFG_MSP_OBFUSCATION_CODE()
                                                                         signatureKeys:CFG_MSP_SIGN_KEYS()];
-    
+
     // Return all configurations.
     return [NSSet setWithObjects:otpCFG, oobCFG, mspCFG, nil];
 }

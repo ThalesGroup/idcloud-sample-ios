@@ -27,7 +27,6 @@
 // MARK: - Loading messages
 "STRING_LOADING_ENROLLING"                      = "Enrolling...";
 "STRING_LOADING_REMOVING"                       = "Removing...";
-"STRING_LOADING_VALIDATING"                     = "Validating...";
 "STRING_LOADING_SUBMITTING"                     = "Submitting...";
 "STRING_LOADING_FETCHING"                       = "Fetching...";
 
@@ -43,7 +42,6 @@
 "STRING_PIN_CHANGE_LABEL_ENTERY_PIN"            = "Enter Pin";
 "STRING_PIN_CHANGE_LABEL_FIRST"                 = "New Pin";
 "STRING_PIN_CHANGE_LABEL_SECOND"                = "Confirm Pin";
-"STRING_PIN_VERIFICATION_FAILED"                = "Failed to verify pin. Make sure your internet connection is working.";
 
 
 // MARK: - OTP

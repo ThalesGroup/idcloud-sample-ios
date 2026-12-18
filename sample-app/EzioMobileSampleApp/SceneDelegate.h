@@ -1,6 +1,6 @@
 //  MIT License
 //
-//  Copyright (c) 2020 Thales DIS
+//  Copyright (c) 2026 Thales DIS
 //
 //  Permission is hereby granted, free of charge, to any person obtaining a copy
 //  of this software and associated documentation files (the "Software"), to deal
@@ -20,26 +20,10 @@
 //  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 //  SOFTWARE.
 
-// IMPORTANT: This source code is intended to serve training information purposes only.
-//            Please make sure to review our IdCloud documentation, including security guidelines.
+#import <UIKit/UIKit.h>
 
-typedef void (^HttpManagerCompletion)(BOOL success, NSString *message);
+@interface SceneDelegate : UIResponder <UIWindowSceneDelegate>
 
-@interface HttpManager : NSObject
+@property (strong, nonatomic) UIWindow *window;
 
-/// Send authentication request and return result in handler.
-/// @param otp Calculated OTP.
-/// @param handler Completion handler triggered once opeation is finished.
-- (void)sendAuthRequest:(NSString *)otp
-      completionHandler:(HttpManagerCompletion)handler;
-
-/// Send transaction sigh request and return result in handler.
-/// @param otp Calculated OTP.
-/// @param amount Amount to sign.
-/// @param beneficiary Beneficiary to sign.
-/// @param handler  Completion handler triggered once opeation is finished.
-- (void)sendSignRequest:(NSString *)otp
-                 amount:(NSString *)amount
-            beneficiary:(NSString *)beneficiary
-      completionHandler:(HttpManagerCompletion)handler;
 @end

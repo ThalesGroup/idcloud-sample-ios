@@ -1,0 +1,14 @@
+{
+  "originHash" : "06b8d9cde1e2623650848877294c59d059c5d13ef14cd3553c918b290c10d1b8",
+  "pins" : [
+    {
+      "identity" : "ezio.eziomobile",
+      "kind" : "registry",
+      "location" : "",
+      "state" : {
+        "version" : "6.8.0"
+      }
+    }
+  ],
+  "version" : 3
+}

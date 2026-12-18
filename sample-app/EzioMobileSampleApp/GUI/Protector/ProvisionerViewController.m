@@ -38,6 +38,8 @@
 
 @implementation ProvisionerViewController
 
+#define IS_EULA_ACCEPTED_KEY @"IsEulaAcceptedKey"
+
 // MARK: - Life Cycle
 
 + (instancetype)viewController {
@@ -56,6 +58,14 @@
     
     // Disable UI by default. Transition process looks better.
     [self enableGUI:NO];
+}
+
+- (void)viewDidAppear:(BOOL)animated
+{
+    [super viewDidAppear:animated];
+    if (![[NSUserDefaults standardUserDefaults]boolForKey:IS_EULA_ACCEPTED_KEY]) {
+        [self showEulaPrompt];
+    }
 }
 
 // MARK: - MainViewController
@@ -148,6 +158,29 @@
 - (void)onTextChanged:(IdCloudTextField *)sender {
     // Provision button is enabled only with both textbox filled.
     [self reloadGUI];
+}
+
+// MARK: - Private Methods
+
+- (void)showEulaPrompt
+{
+    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"EULA"
+                                                                             message:@"By continuing, you agree that you have read and accepted the EULA."
+                                                                      preferredStyle:UIAlertControllerStyleAlert];
+    [alertController addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleDestructive handler:^(UIAlertAction * _Nonnull action) {
+        @throw [NSException exceptionWithName:NSInternalInconsistencyException
+                                       reason:@"You need to accept the EULA"
+                                     userInfo:nil];
+    }]];
+    
+    [alertController addAction:[UIAlertAction actionWithTitle:@"Proceed" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        [[NSUserDefaults standardUserDefaults]setBool:YES forKey:IS_EULA_ACCEPTED_KEY];
+        NSURL *url = [NSURL URLWithString:CFG_EULA_URL()];
+        [[UIApplication sharedApplication]openURL:url options:@{} completionHandler:nil];
+        return;
+    }]];
+    
+    [self presentViewController:alertController animated:true completion:nil];
 }
 
 

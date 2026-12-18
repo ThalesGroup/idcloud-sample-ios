@@ -32,7 +32,6 @@
 @property (nonatomic, weak)     IBOutlet UILabel            *labelOTPValue;
 @property (nonatomic, weak)     IBOutlet IdCloudCountDown   *countDownValidity;
 @property (nonatomic, weak)     IBOutlet UIButton           *buttonBack;
-@property (nonatomic, weak)     IBOutlet IdCloudButton      *buttonVerifyOnline;
 
 @property (nonatomic, strong)   id<EMAuthInput>             authInput;
 @property (nonatomic, strong)   id<EMSecureString>          serverChallenge;
